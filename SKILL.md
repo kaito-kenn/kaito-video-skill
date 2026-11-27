@@ -1,7 +1,7 @@
 ---
 name: kaito-video-skill
 description: Remotion video-as-code + AI image skill for vertical short videos — a proven production playbook with starter kit, presenter, and narration tools. Renders locally, no VPS needed.
-version: 1.2.0
+version: 1.3.0
 ---
 
 # KAITO Video Skill — Remotion video-as-code + gambar AI
@@ -150,6 +150,12 @@ file starter yang bisa langsung dipakai (`starter/`), dan tool bantu
   default lama menunjuk file episode lama yang tidak ada di starter).
   Presenter menempati x 816–1056, y 1416–1920 — strip/label bawah maksimal
   lebar 740 (x 50–790) supaya tidak tertutup presenter.
+- **Presenter tidak terikat ke KAITO — karakternya bisa diganti.** Gambar
+  + posisi mulut/mata (%) + warna `SKIN` + label nama, semua bisa di-swap;
+  lihat `docs/CHARACTER_SWAP.md`. Placeholder robot netral sudah disertakan
+  (`assets/placeholder-avatar.png`, `assets/placeholder-fullbody.png`)
+  dengan angka terukur — KAITO tetap default, tapi pembeli bisa pakai
+  karakter sendiri dalam ~5 menit.
 - **Jangan pernah pakai emoji berwarna** di komponen Remotion — headless
   Chrome di Linux sering tidak punya font emoji, semua emoji jadi kotak
   kosong "□". Simbol yang aman: ✓ ✕ → ≠ ⚠ ★ ● ↓.

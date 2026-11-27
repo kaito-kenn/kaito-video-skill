@@ -12,6 +12,8 @@ Isi repo:
 | `skill.yaml` | Metadata skill. |
 | `assets/avatar.png` | Wajah KAITO — referensi identitas di semua gambar. |
 | `assets/kaito-fullbody.png` | Presenter full-body (mulut di 50.4%, 16.9%). |
+| `assets/placeholder-avatar.png` + `assets/placeholder-fullbody.png` | Robot netral — presenter placeholder, bisa dipakai apa adanya atau diganti karakter sendiri (mulut avatar 50.3%, 69.4%; mulut full-body 50.2%, 27.2%). |
+| `docs/CHARACTER_SWAP.md` | Panduan ganti karakter presenter: syarat gambar, cara ukur posisi mulut/mata, angka KAITO vs robot, langkah swap + verifikasi. |
 | `starter/src/` | `CursorKit.tsx`, `PresenterKaitoFullBody.tsx`, `PresenterKaito.tsx` — copy ke `src/` project Remotion. |
 | `tools/keymagenta.py` | Potong background magenta `#FF00FF` jadi transparan (pakai ini, jangan `ffmpeg colorkey`). |
 | `tools/narrate.py` | Generate narasi: `gtts` (gratis, paling gampang), `edge` (gratis, suara lebih natural), `elevenlabs` (suara Putra asli, butuh `ELEVENLABS_API_KEY`). |
