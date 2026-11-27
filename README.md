@@ -14,6 +14,8 @@ Isi repo:
 | `assets/kaito-fullbody.png` | Presenter full-body (mulut di 50.4%, 16.9%). |
 | `starter/src/` | `CursorKit.tsx`, `PresenterKaitoFullBody.tsx`, `PresenterKaito.tsx` — copy ke `src/` project Remotion. |
 | `tools/keymagenta.py` | Potong background magenta `#FF00FF` jadi transparan (pakai ini, jangan `ffmpeg colorkey`). |
+| `tools/narrate.py` | Generate narasi: `gtts` (gratis, paling gampang), `edge` (gratis, suara lebih natural), `elevenlabs` (suara Putra asli, butuh `ELEVENLABS_API_KEY`). |
+| `LICENSE` | MIT untuk kode + teks skill. Gambar KAITO (`assets/`) punya aturan sendiri — baca bagian Aset di file itu. |
 
 ## Quickstart buat agent
 
@@ -26,14 +28,18 @@ npx create-video@latest
 npm i remotion @remotion/cli @remotion/media-utils
 cp kaito-video-skill/starter/src/*.tsx src/
 cp kaito-video-skill/assets/*.png public/
-pip install faster-whisper numpy Pillow   # buat transkripsi narasi
+sudo apt install fonts-liberation fonts-noto-core fonts-dejavu-core  # font sistem buat render teks
+python3 -m venv .venv && .venv/bin/pip install faster-whisper edge-tts gTTS numpy Pillow  # narasi + transkripsi
 ```
 
 ## Kebutuhan
 
-- Node.js 20+ (disarankan 24), npm, ffmpeg, Python 3.
+- Node.js 20+ (disarankan 24), npm, ffmpeg + ffprobe sistem, Python 3.
+- Font sistem terinstal (lihat quickstart) — kalau tidak, teks bisa jatuh ke
+  fallback jelek atau jadi kotak kosong di Linux headless/WSL.
 - Akun ElevenLabs (gratis) untuk narasi voice Putra — public library voice,
-  bisa dipakai dari akun mana pun.
+  bisa dipakai dari akun mana pun. Tanpa itu, pakai `tools/narrate.py`
+  dengan mesin `gtts` atau `edge` (gratis, tanpa key).
 - Chrome headless diunduh otomatis oleh Remotion saat render pertama.
 
 ## Aturan emas (ringkas — detailnya di SKILL.md)
@@ -52,5 +58,15 @@ pip install faster-whisper numpy Pillow   # buat transkripsi narasi
 
 ## Lisensi
 
-Skill dan starter kit bebas dipakai buat project KAITO. Jangan taruh API key
-atau kredensial di repo ini.
+- **Kode + teks skill: MIT** — lihat `LICENSE`. Bebas dipakai, diubah,
+  dan dijual ulang sebagai bagian dari project turunan.
+- **Gambar KAITO (`assets/avatar.png`, `assets/kaito-fullbody.png`):**
+  boleh dipakai di video yang dibuat dengan skill ini; tidak boleh dijual
+  ulang sebagai aset standalone atau diklaim sebagai karakter sendiri.
+  Detailnya di bagian Aset pada file `LICENSE`.
+- **Tool pihak ketiga** (Remotion, ffmpeg, faster-whisper, Edge TTS, gTTS,
+  ElevenLabs) punya lisensi/terms masing-masing — periksa yang terbaru
+  sebelum penggunaan komersial, khususnya apakah pemakaianmu butuh company
+  license Remotion (remotion.dev/license).
+
+Jangan taruh API key atau kredensial di repo ini.

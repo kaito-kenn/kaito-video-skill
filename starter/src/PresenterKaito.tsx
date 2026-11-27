@@ -35,12 +35,15 @@ export function PresenterKaito({
   size = 150,
   left = 24,
   bottom = 24,
-  audioSrc = "narasi-shopee-putra-46detik.mp3",
+  audioSrc,
 }: {
   size?: number;
   left?: number;
   bottom?: number;
-  audioSrc?: string;
+  // WAJIB: file narasi episode ini di public/ (mis. "narasi-password-kuat.mp3").
+  // Tidak ada default — default lama menunjuk file episode lama yang tidak
+  // ada di starter ini, dan diam-diam bikin presenter bisu.
+  audioSrc: string;
 }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();

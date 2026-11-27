@@ -13,12 +13,31 @@ file starter yang bisa langsung dipakai (`starter/`), dan tool bantu
 ## 1. Setup (sekali saja)
 
 - **Node.js 20+ (disarankan 24)** + npm. Cek: `node -v && npm -v`.
-- **ffmpeg** sistem: `ffmpeg -version`. Dipakai buat cek audio, potong/sambung
-  narasi, dan ekstraksi frame.
+- **ffmpeg + ffprobe sistem** (`ffmpeg -version`, `ffprobe -version`) —
+  WAJIB di PATH. Remotion membundel Chrome headless dan ffmpeg-nya sendiri
+  untuk render, tapi langkah-langkah skill ini (ukur jeda dengan
+  `silencedetect`, pad audio, verifikasi hasil) memakai ffmpeg/ffprobe
+  sistem. Kalau `npx remotion` mengeluh soal ffmpeg, instal dulu ffmpeg
+  sistem, jangan mengutak-atik bundel Remotion.
+- **Font sistem** — Remotion memakai font sistem untuk merender teks. Di
+  Linux/WSL yang masih polos, instal dulu supaya teks tidak jatuh ke
+  fallback jelek atau kotak kosong:
+  `sudo apt install fonts-liberation fonts-noto-core fonts-dejavu-core`
+  (setelah itu tutup-buka terminal/WSL). Simbol aman di skill ini
+  (✓ ✕ → ≠ ⚠ ★ ● ↓) ditanggung font DejaVu/Liberation; kalau sebuah
+  simbol tetap jadi kotak, ganti dengan inline SVG, jangan ganti font
+  per komponen.
 - **Python 3 + faster-whisper** (buat transkripsi narasi, WAJIB sebelum
-  motong audio — lihat §3): `pip install faster-whisper numpy Pillow`.
-  Model `tiny` cukup untuk mapping kata; kalau ada kata yang meragukan, cek
-  ulang dengan model `small` tanpa prompt.
+  motong audio — lihat §3): `python3 -m venv .venv &&
+  .venv/bin/pip install faster-whisper numpy Pillow`. Model `tiny` cukup
+  untuk mapping kata; kalau ada kata yang meragukan, cek ulang dengan
+  model `small` tanpa prompt. Di Ubuntu/Debian, `pip install` langsung
+  diblokir PEP 668 — pakai virtualenv seperti di atas, jangan
+  `--break-system-packages`.
+- **Narasi — `tools/narrate.py`** (lihat §2). Tiga mesin: `edge` (gratis,
+  tanpa key; butuh internet langsung ke speech.platform.bing.com),
+  `gtts` (gratis, tanpa key; paling gampang jalan di mana saja),
+  `elevenlabs` (suara Putra asli; butuh `ELEVENLABS_API_KEY`).
 - **Project Remotion**: `npx create-video@latest` lalu
   `npm i remotion @remotion/cli @remotion/media-utils`, atau clone project
   lama dan `npm ci`. Copy file dari `starter/src/` ke `src/` project dan
@@ -31,6 +50,19 @@ file starter yang bisa langsung dipakai (`starter/`), dan tool bantu
 
 - Tulis naskah dulu, generate narasi dulu, simpan file audio-nya. Video
   dibangun mengikuti audio — bukan sebaliknya.
+- **Cara generate narasi: `tools/narrate.py`** (baca header file-nya).
+  Tiga mesin, pilih sesuai situasi:
+  - `gtts` — gratis, tanpa key, paling gampang jalan di mana saja
+    (termasuk di balik proxy). Suara robotik tapi jelas; cocok buat
+    ngetes pipeline audio dan draf video.
+  - `edge` — gratis, tanpa key, suara lebih natural (ArdiNeural pria /
+    GadisNeural wanita). Butuh internet langsung ke
+    speech.platform.bing.com; gagal di balik proxy yang memblokir host itu.
+  - `elevenlabs` — suara Putra asli (toxic doctor) untuk video beneran.
+    Butuh `ELEVENLABS_API_KEY` sebagai environment variable — jangan
+    pernah tempel key di chat atau di file.
+  Contoh: `python3 tools/narrate.py --text-file naskah.txt --out
+  public/narasi-test.mp3 --engine gtts` lalu pad ke detik bulat (di bawah).
 - **Voice edukasi hacking: Putra** — ElevenLabs `eleven_v4`,
   voice_id `RWiGLY9uXI70QL540WNd`. Putra adalah public library voice, jadi
   bisa dipakai dari akun ElevenLabs gratis mana pun. Free tier: 10.000
@@ -104,9 +136,11 @@ file starter yang bisa langsung dipakai (`starter/`), dan tool bantu
   PresenterKaitoFullBody.tsx`, gambar `assets/kaito-fullbody.png`).
   Mulut digerakkan amplitudo audio asli (`useAudioData` +
   `visualizeAudio` dari `@remotion/media-utils`), posisi mulut
-  (50.4%, 16.9%) dari gambar, badan bergoyang, mata berkedip. Presenter
-  menempati x 816–1056, y 1416–1920 — strip/label bawah maksimal lebar 740
-  (x 50–790) supaya tidak tertutup presenter.
+  (50.4%, 16.9%) dari gambar, badan bergoyang, mata berkedip. **Prop
+  `audioSrc` WAJIB diisi file narasi episode itu** (tidak ada default —
+  default lama menunjuk file episode lama yang tidak ada di starter).
+  Presenter menempati x 816–1056, y 1416–1920 — strip/label bawah maksimal
+  lebar 740 (x 50–790) supaya tidak tertutup presenter.
 - **Jangan pernah pakai emoji berwarna** di komponen Remotion — headless
   Chrome di Linux sering tidak punya font emoji, semua emoji jadi kotak
   kosong "□". Simbol yang aman: ✓ ✕ → ≠ ⚠ ★ ● ↓.
@@ -221,3 +255,9 @@ adalah memisah gambar jadi layer yang masing-masing bergerak sedikit:
 - Jangan menimpa file versi lama; jangan upload versi yang sudah digantikan.
 - Jangan taruh kredensial di repo. Jangan beli lisensi.
 - Jangan pakai emoji berwarna di komponen Remotion.
+- Jangan mengklaim lisensi tool pihak ketiga: Remotion, ffmpeg,
+  faster-whisper, Edge TTS, gTTS, dan ElevenLabs punya lisensi/terms
+  masing-masing — periksa yang terbaru sebelum penggunaan komersial
+  (khususnya apakah pemakaianmu butuh company license Remotion,
+  lihat remotion.dev/license). Aturan "gratis untuk tim ≤3 orang" di skill
+  ini adalah ringkasan, bukan nasihat hukum.

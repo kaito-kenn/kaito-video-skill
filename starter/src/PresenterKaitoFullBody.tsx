@@ -38,12 +38,15 @@ export function PresenterKaitoFullBody({
   height = 420,
   right = 24,
   bottom = 24,
-  audioSrc = "narasi-sql-injection-putra-47detik.mp3",
+  audioSrc,
 }: {
   height?: number;
   right?: number;
   bottom?: number;
-  audioSrc?: string;
+  // WAJIB: file narasi episode ini di public/ (mis. "narasi-password-kuat.mp3").
+  // Tidak ada default — default lama menunjuk file episode lama yang tidak
+  // ada di starter ini, dan diam-diam bikin presenter bisu.
+  audioSrc: string;
 }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
