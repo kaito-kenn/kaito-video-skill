@@ -4,7 +4,7 @@ Skill + starter kit buat agent yang bikin video vertikal gaya KAITO dengan
 Remotion ("video as code") + gambar AI. Dijalankan di **Linux lokal / WSL
 laptop — tanpa VPS, tanpa server**. Render lokal.
 
-**Cocok buat:** Gemini CLI (teruji) · Claude Code · Cursor · Codex CLI · Antigravity · Windsurf · Muse — agent coding apa pun yang bisa baca file dan jalanin shell.
+**Cocok buat:** Antigravity CLI (`agy`) · Claude Code · Codex CLI · Muse AI — agent coding apa pun yang bisa baca file dan jalanin shell. (Teruji di Gemini CLI, pendahulu `agy`.)
 
 Isi repo:
 

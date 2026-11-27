@@ -1,7 +1,7 @@
 ---
 name: kaito-video-skill
 description: Remotion video-as-code + AI image skill for vertical short videos — a proven production playbook with starter kit, presenter, and narration tools. Renders locally, no VPS needed.
-version: 1.3.1
+version: 1.3.2
 ---
 
 # KAITO Video Skill — Remotion video-as-code + gambar AI
@@ -44,13 +44,16 @@ file starter yang bisa langsung dipakai (`starter/`), dan tool bantu
   tanpa key; butuh internet langsung ke speech.platform.bing.com),
   `gtts` (gratis, tanpa key; paling gampang jalan di mana saja),
   `elevenlabs` (suara Putra asli; butuh `ELEVENLABS_API_KEY`).
-- **Cocok buat agent apa** — teruji di **Gemini CLI** (Flash 3.8, WSL):
-  video tes 15 detik ke-render rapi. Skill ini Markdown biasa + perintah
-  shell standar, jadi dirancang untuk agent coding apa pun yang bisa baca
-  file dan jalanin perintah: Claude Code, Cursor, Codex CLI, Gemini CLI,
-  Antigravity, Windsurf, Muse. Yang penting kemampuan agent-nya, bukan
-  nama model di dalamnya (Sonnet, Flash, dsb.) — model boleh beda selama
-  agent-nya bisa ngikutin instruksi panjang dan jalanin Node/Python/ffmpeg.
+- **Cocok buat agent apa** — teruji di **Gemini CLI** (Flash 3.8, WSL,
+  27 Nov 2026) — pendahulu Antigravity CLI. Google mengganti Gemini CLI
+  dengan **Antigravity CLI (`agy`)** untuk akun personal sejak 18 Jun 2026
+  (Gemini CLI tinggal untuk enterprise / API key berbayar); `agy` menjaga
+  kompatibilitas Agent Skills, jadi skill ini kebawa apa adanya — tapi uji
+  ulang di `agy` tetap perlu sebelum jual. Dirancang untuk agent coding
+  apa pun yang bisa baca file dan jalanin perintah: Antigravity CLI,
+  Claude Code, Codex CLI, Muse AI. Yang penting kemampuan agent-nya, bukan
+  nama model di dalamnya — model boleh beda selama agent-nya bisa ngikutin
+  instruksi panjang dan jalanin Node/Python/ffmpeg.
 - **Project Remotion**: `npx create-video@latest` lalu
   `npm i remotion @remotion/cli @remotion/media-utils`, atau clone project
   lama dan `npm ci`. Copy file dari `starter/src/` ke `src/` project dan
