@@ -1,3 +1,9 @@
+---
+name: kaito-video-skill
+description: Remotion video-as-code + AI image skill for vertical short videos — a proven production playbook with starter kit, presenter, and narration tools. Renders locally, no VPS needed.
+version: 1.2.0
+---
+
 # KAITO Video Skill — Remotion video-as-code + gambar AI
 
 Skill buat agent yang bikin video vertikal gaya KAITO: edukasi hacking toxic
@@ -61,6 +67,9 @@ file starter yang bisa langsung dipakai (`starter/`), dan tool bantu
   - `elevenlabs` — suara Putra asli (toxic doctor) untuk video beneran.
     Butuh `ELEVENLABS_API_KEY` sebagai environment variable — jangan
     pernah tempel key di chat atau di file.
+  **Tidak ada mesin yang wajib** — pembeli tidak butuh API key sama sekali
+  kalau memakai `gtts`/`edge`. Kalau membeli skill ini lewat Agensi,
+  Agensi tools juga bisa menggantikan key sendiri (lihat Agensi.io/tools).
   Contoh: `python3 tools/narrate.py --text-file naskah.txt --out
   public/narasi-test.mp3 --engine gtts` lalu pad ke detik bulat (di bawah).
 - **Voice edukasi hacking: Putra** — ElevenLabs `eleven_v4`,
